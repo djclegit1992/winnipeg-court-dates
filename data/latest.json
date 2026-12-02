@@ -1,8 +1,8 @@
 {
-  "run_id": "2026-12-02T0313",
-  "scraped_at": "2026-12-02T03:13:23.587274-05:00",
-  "registry_last_updated_raw": "Dec 1 2026 4:04:25",
-  "registry_last_updated": "2026-12-01T04:04:25-05:00",
+  "run_id": "2026-12-02T0610",
+  "scraped_at": "2026-12-02T06:10:24.736646-05:00",
+  "registry_last_updated_raw": "Dec 2 2026 4:03:51",
+  "registry_last_updated": "2026-12-02T04:03:51-05:00",
   "location": "Winnipeg-KB",
   "counts": {
     "NO_DATES": 8,
@@ -24,18 +24,10 @@
       "code": "155 ",
       "hearing_type": "ASSOCIATE JUDGES' UNCONT LIST (MON - FRI @ 9:30)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=155%20&HearingTypeDesc=ASSOCIATE%20JUDGES'%20UNCONT%20LIST%20(MON%20-%20FRI%20%40%209%3A30)",
-      "earliest_date": "18-Dec-2026",
-      "days_out": 16,
-      "slots_total": 170,
+      "earliest_date": "22-Dec-2026",
+      "days_out": 20,
+      "slots_total": 168,
       "dates": [
-        {
-          "date": "18-Dec-2026",
-          "time": "09:30"
-        },
-        {
-          "date": "21-Dec-2026",
-          "time": "09:30"
-        },
         {
           "date": "22-Dec-2026",
           "time": "09:30"
@@ -934,14 +926,10 @@
       "code": "02  ",
       "hearing_type": "CIVIL UNCONTESTED MOTIONS (10:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=02%20%20&HearingTypeDesc=CIVIL%20UNCONTESTED%20MOTIONS%20(10%3A00)",
-      "earliest_date": "03-Dec-2026",
-      "days_out": 1,
+      "earliest_date": "08-Dec-2026",
+      "days_out": 6,
       "slots_total": 48,
       "dates": [
-        {
-          "date": "03-Dec-2026",
-          "time": "10:00"
-        },
         {
           "date": "08-Dec-2026",
           "time": "10:00"
@@ -1129,6 +1117,10 @@
         {
           "date": "26-Feb-2027",
           "time": "10:00"
+        },
+        {
+          "date": "03-Dec-2026",
+          "time": "10:00"
         }
       ],
       "status": "OK"
@@ -1137,14 +1129,10 @@
       "code": "09  ",
       "hearing_type": "CRIMINAL BAILS (MON/THURS)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=09%20%20&HearingTypeDesc=CRIMINAL%20BAILS%20(MON%2FTHURS)",
-      "earliest_date": "03-Dec-2026",
-      "days_out": 1,
-      "slots_total": 102,
+      "earliest_date": "07-Dec-2026",
+      "days_out": 5,
+      "slots_total": 101,
       "dates": [
-        {
-          "date": "03-Dec-2026",
-          "time": "10:00"
-        },
         {
           "date": "07-Dec-2026",
           "time": "14:00"
@@ -1566,14 +1554,10 @@
       "code": "11  ",
       "hearing_type": "CRIMINAL UNCONTESTED MOTIONS(THURS-10:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=11%20%20&HearingTypeDesc=CRIMINAL%20UNCONTESTED%20MOTIONS(THURS-10%3A00)",
-      "earliest_date": "03-Dec-2026",
-      "days_out": 1,
-      "slots_total": 50,
+      "earliest_date": "10-Dec-2026",
+      "days_out": 8,
+      "slots_total": 49,
       "dates": [
-        {
-          "date": "03-Dec-2026",
-          "time": "10:00"
-        },
         {
           "date": "10-Dec-2026",
           "time": "10:00"
@@ -1777,14 +1761,10 @@
       "code": "14  ",
       "hearing_type": "ESTREATAL LIST (10:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=14%20%20&HearingTypeDesc=ESTREATAL%20LIST%20(10%3A00)",
-      "earliest_date": "15-Dec-2026",
-      "days_out": 13,
-      "slots_total": 2,
+      "earliest_date": "26-Jan-2027",
+      "days_out": 55,
+      "slots_total": 1,
       "dates": [
-        {
-          "date": "15-Dec-2026",
-          "time": "10:00"
-        },
         {
           "date": "26-Jan-2027",
           "time": "10:00"
@@ -2589,18 +2569,10 @@
       "code": "01  ",
       "hearing_type": "FAMILY TRIAGE SCREENING LIST (TUES-9:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=01%20%20&HearingTypeDesc=FAMILY%20TRIAGE%20SCREENING%20LIST%20(TUES-9%3A00)",
-      "earliest_date": "15-Dec-2026",
-      "days_out": 13,
-      "slots_total": 16,
+      "earliest_date": "05-Jan-2027",
+      "days_out": 34,
+      "slots_total": 14,
       "dates": [
-        {
-          "date": "15-Dec-2026",
-          "time": "9:00"
-        },
-        {
-          "date": "22-Dec-2026",
-          "time": "9:00"
-        },
         {
           "date": "05-Jan-2027",
           "time": "9:00"
@@ -2847,14 +2819,10 @@
       "code": "16C ",
       "hearing_type": "SMALL CLAIMS WINNIPEG - 1ST APP (9:00AM)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=16C%20&HearingTypeDesc=SMALL%20CLAIMS%20WINNIPEG%20-%201ST%20APP%20%20(9%3A00AM)%20",
-      "earliest_date": "15-Mar-2027",
-      "days_out": 103,
-      "slots_total": 9,
+      "earliest_date": "22-Mar-2027",
+      "days_out": 110,
+      "slots_total": 8,
       "dates": [
-        {
-          "date": "15-Mar-2027",
-          "time": "09:00"
-        },
         {
           "date": "22-Mar-2027",
           "time": "09:00"
@@ -2894,14 +2862,10 @@
       "code": "16D ",
       "hearing_type": "SMALL CLAIMS WINNIPEG - 1ST APP (9:00AM)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=16D%20&HearingTypeDesc=SMALL%20CLAIMS%20WINNIPEG%20-%201ST%20APP%20%20(9%3A00AM)%20",
-      "earliest_date": "15-Mar-2027",
-      "days_out": 103,
-      "slots_total": 10,
+      "earliest_date": "22-Mar-2027",
+      "days_out": 110,
+      "slots_total": 9,
       "dates": [
-        {
-          "date": "15-Mar-2027",
-          "time": "09:00"
-        },
         {
           "date": "22-Mar-2027",
           "time": "09:00"
