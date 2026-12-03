@@ -1,19 +1,36 @@
-// Courtready: send the confirmation email the moment someone signs up.
+// Courtready.ca: send the confirmation email the moment someone signs up.
+// Winnipeg Court Dates Finder (jurisdiction MB).
 //
-// Triggered by a Supabase Database Webhook on INSERT into court_alerts.
-// Paste this into the Supabase dashboard: Edge Functions, Deploy a new
-// function, Via Editor. Name it exactly: send-alert-confirmation
+// Triggered by the AFTER INSERT trigger court_alerts_confirm on
+// court_alerts, which fires only for rows where jurisdiction = 'MB'
+// and calls court_alerts_notify().
+//
+// Deployed as: send-alert-confirmation, with verify_jwt off.
 //
 // Secrets it needs (Edge Functions, Secrets tab):
 //   POSTMARK_TOKEN    server API token for the Winnipeg Court Dates server
 //   POSTMARK_FROM     admin@courtdates.ca
 //   POSTMARK_STREAM   optional, defaults to "outbound"
-//   WEBHOOK_SECRET    any long random string, also set on the webhook
+//   WEBHOOK_SECRET    long random string, must match court_alerts_notify()
 //
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
 //
-// A copy of this file lives in the repo because the dashboard editor has
-// no version history. If you change it in one place, change it in both.
+// This URL is public, so three guards run before anything is sent:
+//
+//   1. The shared secret is compared in constant time, and an unset
+//      secret rejects every call rather than waving them all through.
+//      Fail closed: if WEBHOOK_SECRET is ever cleared or mistyped,
+//      confirmations stop here and the backstop sweep in send_alerts.py
+//      sends them within the hour instead.
+//   2. A row carrying a jurisdiction other than MB is refused, so a
+//      caller holding the secret cannot make the Winnipeg copy go out
+//      from the Winnipeg Postmark stream for another province's row.
+//   3. A row that already has confirmation_sent_at is skipped, so the
+//      trigger and the backstop cannot both email the same person.
+//
+// A copy of this file lives in the repo because the dashboard editor
+// has no version history. If you change it in one place, change it in
+// both.
 
 const POSTMARK_TOKEN = Deno.env.get("POSTMARK_TOKEN") ?? "";
 const POSTMARK_FROM = Deno.env.get("POSTMARK_FROM") ?? "";
@@ -26,11 +43,26 @@ const SENDER_NAME = "Courtready";
 const REPLY_TO = "tom@courtready.ca";
 const TOOL_URL = "https://courtready.ca/winnipeg-court-dates-finder/";
 
+const JURISDICTION = "MB";
+
 const KEEP = new Set(["ISO", "I.S.O.", "MVA", "AM", "PM", "KB", "BDO", "MNP"]);
 const MINOR = new Set([
   "OF", "TO", "THE", "AND", "OR", "FOR", "IN", "ON", "AT", "A", "AN",
   "BY", "WITH", "FROM", "INTO", "PER",
 ]);
+
+// Constant-time-ish comparison. Not critical here, but a plain !==
+// leaks length and a little timing, and it costs nothing to avoid.
+// An unset secret returns false, so the function fails closed.
+function secretMatches(given: string): boolean {
+  if (!WEBHOOK_SECRET) return false;
+  if (given.length !== WEBHOOK_SECRET.length) return false;
+  let diff = 0;
+  for (let i = 0; i < given.length; i++) {
+    diff |= given.charCodeAt(i) ^ WEBHOOK_SECRET.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 // Same rules as the website, so the email reads the way the page did.
 function tidy(name: string): string {
@@ -110,11 +142,10 @@ async function markConfirmed(id: number) {
 }
 
 Deno.serve(async (req) => {
-  // Only the database webhook should be able to call this.
-  if (WEBHOOK_SECRET) {
-    if (req.headers.get("x-webhook-secret") !== WEBHOOK_SECRET) {
-      return new Response("no", { status: 401 });
-    }
+  // Secret first, before parsing anything. This URL is public, and an
+  // unset secret now rejects everything rather than disabling the check.
+  if (!secretMatches(req.headers.get("x-webhook-secret") ?? "")) {
+    return new Response("no", { status: 401 });
   }
 
   if (!POSTMARK_TOKEN || !POSTMARK_FROM) {
@@ -136,6 +167,22 @@ Deno.serve(async (req) => {
   if (!email || !id) {
     console.error("Payload had no email or id.", JSON.stringify(payload).slice(0, 300));
     return new Response("nothing to do", { status: 200 });
+  }
+
+  // Only ever act on this tool's rows. The other provinces have their
+  // own functions, their own copy and their own Postmark stream.
+  const jurisdiction = String(row.jurisdiction ?? "").trim();
+  if (jurisdiction && jurisdiction !== JURISDICTION) {
+    console.error(`Refused row ${id}: jurisdiction ${jurisdiction}, not ${JURISDICTION}.`);
+    return new Response("wrong jurisdiction", { status: 400 });
+  }
+
+  // Already confirmed. The trigger and the backstop sweep can both
+  // reach the same row if a run overlaps a signup, and nobody should
+  // get two confirmations.
+  if (row.confirmation_sent_at) {
+    console.log(`Row ${id} already confirmed. Nothing to do.`);
+    return new Response("already confirmed", { status: 200 });
   }
 
   const { subject, text, html } = buildEmail(fullLabel(row));
