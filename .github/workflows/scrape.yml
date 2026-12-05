@@ -4,23 +4,32 @@ name: Scrape Winnipeg court dates
 # through the GitHub API. Those runs start immediately instead of
 # queueing behind GitHub's shared cron.
 #
-# The crons below are a backup only, set 30 minutes behind the real
-# schedule. If cron-job.org fired on time, the scraper sees a recent run
-# and exits in a few seconds without touching the registry.
+# The crons below are a backup only. If cron-job.org fired on time, the
+# scraper sees a run from the last 100 minutes and exits in seconds
+# without touching the registry.
 #
-# Times are UTC and do not follow daylight saving. In summer:
-#   10:40 UTC = 05:40 Winnipeg
-#   14:40 UTC = 09:40 Winnipeg
-#   17:40 UTC = 12:40 Winnipeg
-#   20:40 UTC = 15:40 Winnipeg
-#   23:40 UTC = 18:40 Winnipeg
+# cron-job.org runs at 06:10, 10:10, 13:10, 16:10 and 19:10 Toronto
+# time. GitHub cron is UTC only, and Toronto still changes its clocks,
+# so those runs land on different UTC hours in winter and summer.
+#
+# The backups below are chosen to fall AFTER the real run in both:
+#
+#   backup     winter run (UTC-5)    summer run (UTC-4)
+#   11:40 UTC  11:10, 30 min before  10:10, 90 min before
+#   15:40 UTC  15:10                 14:10
+#   18:40 UTC  18:10                 17:10
+#   21:40 UTC  21:10                 20:10
+#   00:40 UTC  00:10                 23:10
+#
+# The skip window in mb_court_dates.py is 100 minutes, which covers
+# both gaps. A backup only scrapes when the real run did not happen.
+#
+# Manitoba itself no longer changes its clocks (permanent UTC-5 from
+# November 2026), so Winnipeg time matches Toronto in winter and is one
+# hour behind it in summer.
 on:
   schedule:
-    - cron: "40 10 * * *"
-    - cron: "40 14 * * *"
-    - cron: "40 17 * * *"
-    - cron: "40 20 * * *"
-    - cron: "40 23 * * *"
+    - cron: "40 0,11,15,18,21 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -43,8 +52,15 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     steps:
+      # ref: main checks out the branch as it is when this job starts.
+      # Without it, a dispatched run checks out main as it was when it
+      # was queued. If another run pushed in between, this one cannot
+      # see that run's data, scrapes again, and its push conflicts.
+      # That is what failed on 4 December 2026.
       - name: Get the code
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5

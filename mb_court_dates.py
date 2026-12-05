@@ -72,8 +72,11 @@ DELAY_SECONDS = 2.0
 TIMEOUT_SECONDS = 45
 MAX_ATTEMPTS = 3
 
-# If another run finished less than this many minutes ago, skip.
-SKIP_IF_RECENT_MINUTES = 20
+# If another run started less than this many minutes ago, skip.
+# 100 covers the backup cron after each real run, which is 30 minutes
+# later in winter and 90 in summer. Real runs are at least 3 hours
+# apart, so none is ever skipped.
+SKIP_IF_RECENT_MINUTES = 100
 
 # How many runs in a row a single category must fail before we shout.
 # At five runs a day, three in a row is roughly half a day.
