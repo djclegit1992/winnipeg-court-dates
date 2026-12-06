@@ -1,6 +1,6 @@
 {
-  "run_id": "2026-12-06T1010",
-  "scraped_at": "2026-12-06T10:10:20.771956-05:00",
+  "run_id": "2026-12-06T1310",
+  "scraped_at": "2026-12-06T13:10:21.445724-05:00",
   "registry_last_updated_raw": "Dec 6 2026 4:03:42",
   "registry_last_updated": "2026-12-06T04:03:42-05:00",
   "location": "Winnipeg-KB",
@@ -2684,10 +2684,14 @@
       "code": "25  ",
       "hearing_type": "NOTICE TRUSTEE'S DISCHARGE (TUES-2:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=25%20%20&HearingTypeDesc=NOTICE%20TRUSTEE'S%20DISCHARGE%20(TUES-2%3A00)",
-      "earliest_date": "08-Dec-2026",
-      "days_out": 2,
+      "earliest_date": "12-Jan-2027",
+      "days_out": 37,
       "slots_total": 5,
       "dates": [
+        {
+          "date": "12-Jan-2027",
+          "time": "14:00"
+        },
         {
           "date": "08-Dec-2026",
           "time": "14:00"
@@ -2702,10 +2706,6 @@
         },
         {
           "date": "29-Dec-2026",
-          "time": "14:00"
-        },
-        {
-          "date": "12-Jan-2027",
           "time": "14:00"
         }
       ],
