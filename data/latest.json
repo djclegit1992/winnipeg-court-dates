@@ -1,8 +1,8 @@
 {
-  "run_id": "2026-12-06T0310",
-  "scraped_at": "2026-12-06T03:10:02.168818-05:00",
-  "registry_last_updated_raw": "Dec 5 2026 4:03:32",
-  "registry_last_updated": "2026-12-05T04:03:32-05:00",
+  "run_id": "2026-12-06T0610",
+  "scraped_at": "2026-12-06T06:10:21.272139-05:00",
+  "registry_last_updated_raw": "Dec 6 2026 4:03:42",
+  "registry_last_updated": "2026-12-06T04:03:42-05:00",
   "location": "Winnipeg-KB",
   "counts": {
     "NO_DATES": 8,
