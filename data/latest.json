@@ -1,8 +1,8 @@
 {
-  "run_id": "2026-12-19T0043",
-  "scraped_at": "2026-12-19T00:43:12.961687-05:00",
-  "registry_last_updated_raw": "Dec 18 2026 4:04:27",
-  "registry_last_updated": "2026-12-18T04:04:27-05:00",
+  "run_id": "2026-12-19T0610",
+  "scraped_at": "2026-12-19T06:10:24.828479-05:00",
+  "registry_last_updated_raw": "Dec 19 2026 4:03:07",
+  "registry_last_updated": "2026-12-19T04:03:07-05:00",
   "location": "Winnipeg-KB",
   "counts": {
     "NO_DATES": 7,
@@ -24,14 +24,10 @@
       "code": "155 ",
       "hearing_type": "ASSOCIATE JUDGES' UNCONT LIST (MON - FRI @ 9:30)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=155%20&HearingTypeDesc=ASSOCIATE%20JUDGES'%20UNCONT%20LIST%20(MON%20-%20FRI%20%40%209%3A30)",
-      "earliest_date": "06-Jan-2027",
-      "days_out": 18,
-      "slots_total": 162,
+      "earliest_date": "07-Jan-2027",
+      "days_out": 19,
+      "slots_total": 161,
       "dates": [
-        {
-          "date": "06-Jan-2027",
-          "time": "09:30"
-        },
         {
           "date": "07-Jan-2027",
           "time": "09:30"
@@ -1337,14 +1333,10 @@
       "code": "09  ",
       "hearing_type": "CRIMINAL BAILS (MON/THURS)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=09%20%20&HearingTypeDesc=CRIMINAL%20BAILS%20(MON%2FTHURS)",
-      "earliest_date": "21-Dec-2026",
-      "days_out": 2,
-      "slots_total": 101,
+      "earliest_date": "24-Dec-2026",
+      "days_out": 5,
+      "slots_total": 100,
       "dates": [
-        {
-          "date": "21-Dec-2026",
-          "time": "10:00"
-        },
         {
           "date": "24-Dec-2026",
           "time": "10:00"
@@ -3361,14 +3353,10 @@
       "code": "18C ",
       "hearing_type": "SMALL CLAIMS WINNIPEG - 1ST APP (1:30PM)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=18C%20&HearingTypeDesc=SMALL%20CLAIMS%20WINNIPEG%20-%201ST%20APP%20(1%3A30PM)%20",
-      "earliest_date": "05-Apr-2027",
-      "days_out": 107,
-      "slots_total": 6,
+      "earliest_date": "12-Apr-2027",
+      "days_out": 114,
+      "slots_total": 5,
       "dates": [
-        {
-          "date": "05-Apr-2027",
-          "time": "01:30"
-        },
         {
           "date": "12-Apr-2027",
           "time": "01:30"
