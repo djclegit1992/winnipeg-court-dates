@@ -1,8 +1,8 @@
 {
-  "run_id": "2026-12-20T0038",
-  "scraped_at": "2026-12-20T00:38:26.304820-05:00",
-  "registry_last_updated_raw": "Dec 19 2026 4:03:07",
-  "registry_last_updated": "2026-12-19T04:03:07-05:00",
+  "run_id": "2026-12-20T0610",
+  "scraped_at": "2026-12-20T06:10:24.192317-05:00",
+  "registry_last_updated_raw": "Dec 20 2026 4:03:28",
+  "registry_last_updated": "2026-12-20T04:03:28-05:00",
   "location": "Winnipeg-KB",
   "counts": {
     "NO_DATES": 7,
@@ -834,22 +834,10 @@
       "code": "40  ",
       "hearing_type": "BANKRUPTCY MOTIONS (TUE-2:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=40%20%20&HearingTypeDesc=BANKRUPTCY%20MOTIONS%20(TUE-2%3A00)",
-      "earliest_date": "29-Dec-2026",
-      "days_out": 9,
+      "earliest_date": "23-Mar-2027",
+      "days_out": 93,
       "slots_total": 43,
       "dates": [
-        {
-          "date": "29-Dec-2026",
-          "time": "14:00"
-        },
-        {
-          "date": "05-Jan-2027",
-          "time": "14:00"
-        },
-        {
-          "date": "19-Jan-2027",
-          "time": "14:00"
-        },
         {
           "date": "23-Mar-2027",
           "time": "14:00"
@@ -1008,6 +996,18 @@
         },
         {
           "date": "21-Dec-2027",
+          "time": "14:00"
+        },
+        {
+          "date": "29-Dec-2026",
+          "time": "14:00"
+        },
+        {
+          "date": "05-Jan-2027",
+          "time": "14:00"
+        },
+        {
+          "date": "19-Jan-2027",
           "time": "14:00"
         }
       ],
@@ -2969,18 +2969,10 @@
       "code": "25  ",
       "hearing_type": "NOTICE TRUSTEE'S DISCHARGE (TUES-2:00)",
       "url": "https://web43.gov.mb.ca/Registry/AvailableCourtDates/ShowCourtDates?LocationCode=01%20%20&LocationDesc=Winnipeg-KB&HearingTypeCode=25%20%20&HearingTypeDesc=NOTICE%20TRUSTEE'S%20DISCHARGE%20(TUES-2%3A00)",
-      "earliest_date": "22-Dec-2026",
-      "days_out": 2,
+      "earliest_date": "05-Jan-2027",
+      "days_out": 16,
       "slots_total": 52,
       "dates": [
-        {
-          "date": "22-Dec-2026",
-          "time": "14:00"
-        },
-        {
-          "date": "29-Dec-2026",
-          "time": "14:00"
-        },
         {
           "date": "05-Jan-2027",
           "time": "14:00"
@@ -3179,6 +3171,14 @@
         },
         {
           "date": "21-Dec-2027",
+          "time": "14:00"
+        },
+        {
+          "date": "22-Dec-2026",
+          "time": "14:00"
+        },
+        {
+          "date": "29-Dec-2026",
           "time": "14:00"
         }
       ],
