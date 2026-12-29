@@ -38,6 +38,7 @@ Safety rules, in order of how much they matter:
 
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -77,6 +78,17 @@ MINOR = {"OF", "TO", "THE", "AND", "OR", "FOR", "IN", "ON", "AT", "A", "AN",
 def env(name, default=None):
     v = os.environ.get(name, "").strip()
     return v if v else default
+
+
+# This repository is public, so its workflow logs are too. No email
+# address may ever be printed. Log lines name a row by its id, and error
+# text goes through this first, because Postmark quotes the recipient
+# back when it refuses one.
+EMAIL_RE = re.compile(r"[^\s@<>\"',;:()]+@[^\s@<>\"',;:()]+")
+
+
+def redact(text):
+    return EMAIL_RE.sub("[email]", str(text))
 
 
 def tidy(name):
@@ -368,7 +380,7 @@ def main():
     try:
         subs = store.active()
     except requests.RequestException as e:
-        print(f"Could not read subscriptions: {e}", file=sys.stderr)
+        print(f"Could not read subscriptions: {redact(e)}", file=sys.stderr)
         sys.exit(1)
 
     print(f"{len(subs)} people waiting in {LOCATION_NAME}.")
@@ -396,9 +408,9 @@ def main():
 
     if dry:
         for s in missing:
-            print(f"  DRY RUN confirmation to {s['email']} for {s['hearing_code']}")
+            print(f"  DRY RUN confirmation, row {s['id']}, for {s['hearing_code']}")
         for s in due:
-            print(f"  DRY RUN alert to {s['email']} for {s['hearing_code']}")
+            print(f"  DRY RUN alert, row {s['id']}, for {s['hearing_code']}")
         print("\nDry run. Nothing sent.")
         return
 
@@ -415,16 +427,16 @@ def main():
         stamp = datetime.now(WINNIPEG).isoformat()
         if ok:
             store.patch(sub["id"], {"confirmation_sent_at": stamp})
-            print(f"  late confirmation to {sub['email']}")
+            print(f"  late confirmation, row {sub['id']}")
             sent += 1
         else:
             failed += 1
             if permanent:
                 store.patch(sub["id"], {"status": "failed", "notified_at": stamp,
                                         "note": note[:500]})
-                print(f"  giving up on {sub['email']}: {note}", file=sys.stderr)
+                print(f"  giving up on row {sub['id']}: {redact(note)}", file=sys.stderr)
             else:
-                print(f"  will retry {sub['email']}: {note}", file=sys.stderr)
+                print(f"  will retry row {sub['id']}: {redact(note)}", file=sys.stderr)
 
     for sub in due:
         cat = available[str(sub["hearing_code"]).strip()]
@@ -433,16 +445,16 @@ def main():
         stamp = datetime.now(WINNIPEG).isoformat()
         if ok:
             store.patch(sub["id"], {"status": "sent", "notified_at": stamp})
-            print(f"  alerted {sub['email']} about {sub['hearing_code']}")
+            print(f"  alerted row {sub['id']} about {sub['hearing_code']}")
             sent += 1
         else:
             failed += 1
             if permanent:
                 store.patch(sub["id"], {"status": "failed", "notified_at": stamp,
                                         "note": note[:500]})
-                print(f"  giving up on {sub['email']}: {note}", file=sys.stderr)
+                print(f"  giving up on row {sub['id']}: {redact(note)}", file=sys.stderr)
             else:
-                print(f"  will retry {sub['email']}: {note}", file=sys.stderr)
+                print(f"  will retry row {sub['id']}: {redact(note)}", file=sys.stderr)
 
     print(f"\nSent {sent}, failed {failed}.")
 
