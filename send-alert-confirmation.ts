@@ -141,6 +141,22 @@ async function markConfirmed(id: number) {
   });
 }
 
+// The request is trusted for one thing only: which row. The address and the
+// hearing come from the database, so nobody can use this URL to send their
+// own text or reach an address that never signed up.
+async function loadRow(id: number): Promise<Record<string, unknown> | null> {
+  const r = await fetch(
+    `${SUPABASE_URL}/rest/v1/court_alerts?id=eq.${id}&select=*`,
+    {
+      headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
+      signal: AbortSignal.timeout(10000),
+    },
+  );
+  if (!r.ok) throw new Error(`could not read row ${id}: ${r.status}`);
+  const rows = await r.json();
+  return rows[0] ?? null;
+}
+
 Deno.serve(async (req) => {
   // Secret first, before parsing anything. This URL is public, and an
   // unset secret now rejects everything rather than disabling the check.
@@ -160,19 +176,26 @@ Deno.serve(async (req) => {
     return new Response("bad json", { status: 400 });
   }
 
-  const row = (payload.record ?? payload) as Record<string, unknown>;
-  const email = String(row.email ?? "").trim();
-  const id = Number(row.id ?? 0);
-
-  if (!email || !id) {
-    console.error("Payload had no email or id.", JSON.stringify(payload).slice(0, 300));
+  const id = Number(((payload?.record ?? payload) as Record<string, unknown>)?.id ?? 0);
+  if (!Number.isInteger(id) || id <= 0) {
+    console.error("Payload had no id.");
     return new Response("nothing to do", { status: 200 });
   }
+
+  let row: Record<string, unknown> | null;
+  try {
+    row = await loadRow(id);
+  } catch (e) {
+    console.error("lookup failed", String(e));
+    return new Response("lookup failed", { status: 500 });
+  }
+  if (!row) return new Response("no such sign-up", { status: 404 });
+  const email = String(row.email ?? "").trim();
 
   // Only ever act on this tool's rows. The other provinces have their
   // own functions, their own copy and their own Postmark stream.
   const jurisdiction = String(row.jurisdiction ?? "").trim();
-  if (jurisdiction && jurisdiction !== JURISDICTION) {
+  if (jurisdiction !== JURISDICTION) {
     console.error(`Refused row ${id}: jurisdiction ${jurisdiction}, not ${JURISDICTION}.`);
     return new Response("wrong jurisdiction", { status: 400 });
   }
@@ -211,7 +234,7 @@ Deno.serve(async (req) => {
 
   if (res.ok) {
     await markConfirmed(id);
-    console.log(`Confirmation sent to ${email} for row ${id}.`);
+    console.log(`Confirmation sent for row ${id}.`);
     return new Response("sent", { status: 200 });
   }
 
